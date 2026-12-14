@@ -58,6 +58,19 @@ namespace ProfControl
             detail.SetControlType(PropertyCtrlEnum.TextBox);
             property.SavePropertyAdd(SerializeModeEnum.All);
 
+            //AGV地图尺寸变更配置：载货（pick完成）时改为配置的长宽，空载（drop完成）时恢复初始长宽
+            property = GlobalPropertyHelper.GPropertyFactory<Agv, string>("AGV尺寸变更");
+            detail = property.PropertyAdd(WorkSystemModeEnum.EditMode);
+            detail.SetControlType(PropertyCtrlEnum.Title);
+
+            propertyDouble = GlobalPropertyHelper.GPropertyFactory<Agv, double>("变更后长度");
+            propertyDouble.PropertyAdd(WorkSystemModeEnum.EditMode);
+            propertyDouble.SavePropertyAdd(SerializeModeEnum.All);
+
+            propertyDouble = GlobalPropertyHelper.GPropertyFactory<Agv, double>("变更后宽度");
+            propertyDouble.PropertyAdd(WorkSystemModeEnum.EditMode);
+            propertyDouble.SavePropertyAdd(SerializeModeEnum.All);
+
 
             API.QuickGProperty<IAgv, string>("staID", Dispatch.PPT.PropertyDetail.PropertyCtrlEnum.TextBox, false);
             API.QuickGProperty<IAgv, string>("staAction", Dispatch.PPT.PropertyDetail.PropertyCtrlEnum.TextBox, false);
